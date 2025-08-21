@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academic Homepage | Your Name</title>
+  <meta name="description" content="Personal academic homepage including research, publications, teaching, news, and contact information." />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #121a33;
+      --muted: #94a3b8;
+      --text: #e6e9f2;
+      --brand: #7c9cff;
+      --accent: #a1e3ff;
+      --ring: rgba(124,156,255,.35);
+      --max: 1100px;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:var(--text); background: radial-gradient(1200px 800px at 70% -10%, rgba(124,156,255,.18), transparent 60%), var(--bg);
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .section{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow: var(--shadow); padding:28px}
+    .grid{display:grid; gap:24px}
+
+    .nav{position:sticky; top:0; z-index:10; backdrop-filter: blur(10px); background:rgba(11,16,32,.5); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{max-width:var(--max); margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700}
+    .dot{width:14px; height:14px; border-radius:50%; background:conic-gradient(from 210deg, var(--brand), var(--accent)); box-shadow:0 0 0 6px var(--ring)}
+    .nav-links{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap}
+    .nav-links a{padding:6px 10px; border-radius:10px}
+    .nav-links a:hover{background:rgba(255,255,255,.06); text-decoration:none}
+
+    .hero{display:grid; grid-template-columns: 1.2fr .9fr; gap:24px; align-items:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(124,156,255,.15); border:1px solid rgba(124,156,255,.35); color:#cfe1ff; font-size:14px}
+    .h1{font-size:36px; line-height:1.2; margin:10px 0 8px}
+    .lead{color:var(--muted)}
+    .btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; background:var(--brand); color:#0b1020; font-weight:700; border:1px solid rgba(255,255,255,.15)}
+    .btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.2)}
+    .btn:hover{text-decoration:none; filter:brightness(1.05)}
+
+    .avatar{
+      aspect-ratio:1/1; width:100%; border-radius:22px; background:
+        radial-gradient(60% 60% at 70% 20%, rgba(255,255,255,.15), transparent 30%),
+        linear-gradient(135deg, #2a3c7a, #1b274e 55%, #111836);
+      border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .avatar .hint{position:absolute; inset:0; display:grid; place-items:center; color:#c8d2ff; opacity:.85; text-align:center; padding:14px; font-size:14px}
+
+    .h2{font-size:24px; margin:4px 0 14px}
+    .muted{color:var(--muted)}
+
+    .cards{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px}
+    .card{padding:18px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02)); box-shadow: var(--shadow)}
+    .kvs{display:grid; gap:6px}
+    .kv b{display:block}
+
+    .pubs{display:grid; gap:16px}
+    .pub{padding:16px; border:1px solid rgba(255,255,255,.08); border-radius:14px}
+    .pub-title{font-weight:700}
+    .pub-venue{color:#c8d2ff}
+
+    .timeline{display:grid; gap:14px}
+    .tl{display:grid; grid-template-columns: 110px 1fr; gap:12px; align-items:start}
+    .tl time{color:#c8d2ff; font-variant-numeric: tabular-nums}
+    .tl .dot{width:10px; height:10px}
+
+    .icons{display:flex; flex-wrap:wrap; gap:10px}
+    .icon{display:inline-flex; align-items:center; gap:8px; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)}
+
+    footer{color:var(--muted); text-align:center; padding:26px 0}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="dot"></span> <span id="site-name">Your Name</span></div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#pubs">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid" style="margin-top:18px">
+      <section id="about" class="section hero">
+        <div>
+          <span class="badge">Academic Homepage</span>
+          <h1 class="h1">Your Name</h1>
+          <p class="lead">Position / Affiliation: Postdoctoral Researcher, Department/Group, University (e.g., UT Austin, Prof. Huiliang Wang Group)</p>
+          <p class="lead">Research Interests: Hydrogels · Wearable Ultrasound · Microbial/Material Energy Devices · Biointerfaces</p>
+          <div class="btns">
+            <a class="btn" href="#" target="_blank" rel="noopener">📄 Download/View CV</a>
+            <a class="btn secondary" href="#contact">✉️ Contact Me</a>
+          </div>
+        </div>
+        <div class="avatar">
+          <div class="hint">Place your photo here: <br>Upload a ~500×500 px image in the same directory and replace the commented &lt;img&gt; tag below.</div>
+          <!-- <img src="profile.jpg" alt="Your photo" style="width:100%; height:100%; object-fit:cover" /> -->
+        </div>
+      </section>
+
+      <section id="research" class="section">
+        <h2 class="h2">Research</h2>
+        <p class="muted">Brief summary of your research interests and key problems you are solving. Below are example research focus cards.</p>
+        <div class="cards" style="margin-top:12px">
+          <article class="card kvs">
+            <div class="kv"><b>Adhesive/Shape-Morphing Hydrogels</b> for skin-device interfaces, targeting <strong>reversible adhesion and long-term stability</strong>.</div>
+            <div class="kv"><b>Thermoresponsive Control</b> to tune trigger temperature to be <strong>slightly above body temperature</strong>.</div>
+          </article>
+          <article class="card kvs">
+            <div class="kv"><b>Wearable Ultrasound Stimulators</b> design and simulation (e.g., 3×3 PZT array, 10 cm focusing) for neuromodulation.</div>
+            <div class="kv"><b>Microbial-Material Energy Devices</b> harvesting ambient humidity/evaporation for <strong>low-power wearable electronics</strong>.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pubs" class="section">
+        <h2 class="h2">Publications</h2>
+        <p class="muted">Highlight selected publications; list others in reverse chronological order. Add <em>PDF</em>, <em>Code</em>, or <em>DOI</em> links as needed.</p>
+        <div class="pubs">
+          <article class="pub">
+            <div class="pub-title">Title of the paper goes here</div>
+            <div>Author1*, <b>Your Name*</b>, Author3 ...</div>
+            <div class="pub-venue">Journal / Conference, Year</div>
+            <div>
+              <a href="#">PDF</a> · <a href="#">DOI</a> · <a href="#">Code</a>
+            </div>
+          </article>
+          <article class="pub">
+            <div class="pub-title">Another paper title</div>
+            <div><b>Your Name</b>, Coauthor ...</div>
+            <div class="pub-venue">Journal / Conference, Year</div>
+            <div>
+              <a href="#">PDF</a> · <a href="#">DOI</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="teaching" class="section">
+        <h2 class="h2">Teaching</h2>
+        <ul>
+          <li>Course Name (Term, Role: Instructor/TA), University</li>
+          <li>Guest Lecture: Topic, Course, Date</li>
+        </ul>
+      </section>
+
+      <section id="news" class="section">
+        <h2 class="h2">News</h2>
+        <div class="timeline">
+          <div class="tl">
+            <time>2025-08-21</time>
+            <div>
+              <span class="dot"></span> Personal website v1 launched 🎉
+            </div>
+          </div>
+          <div class="tl">
+            <time>2025-07-10</time>
+            <div>
+              <span class="dot"></span> Continued following up progress of MOU signed with collaborators.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2 class="h2">Contact & Links</h2>
+        <p class="muted">Replace placeholder links with your actual information. Remove items if not needed.</p>
+        <div class="icons">
+          <a class="icon" href="mailto:your.email@university.edu">✉️ Email</a>
+          <a class="icon" href="#" target="_blank" rel="noopener">🎓 Google Scholar</a>
+          <a class="icon" href="#" target="_blank" rel="noopener">🧪 ORCID</a>
+          <a class="icon" href="#" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a class="icon" href="#" target="_blank" rel="noopener">🐙 GitHub</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Last updated: <span id="last-update">—</span> · © <span id="year"></span> Your Name</div>
+  </footer>
+
+  <script>
+    const d = new Date();
+    document.getElementById('year').textContent = d.getFullYear();
+    document.getElementById('last-update').textContent = d.toISOString().slice(0,10);
+  </script>
+
+  <!-- Instructions (visible only in source):
+  1) Save this file as index.html.
+  2) Replace placeholder content (Your Name, email, publications, etc.).
+  3) Upload photo as profile.jpg and uncomment <img> line in avatar.
+  4) Add your CV file (cv.pdf) and change CV link to ./cv.pdf or paste online CV link.
+  5) Add/remove sections as needed.
+  6) Deploy with GitHub Pages or Netlify.
+  -->
+</body>
+</html>
